@@ -9,6 +9,7 @@
   "rebaseWhen": "conflicted",
   "internalChecksFilter": "strict",
   "prCreation": "not-pending",
+  "internalChecksAsSuccess": true,
   "pep621": {
     "rangeStrategy": "pin"
   },
