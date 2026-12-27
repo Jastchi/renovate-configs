@@ -114,18 +114,6 @@
       "groupName": "pre-commit major updates"
     },
     {
-      "description": "Group all prek non-major updates into one PR.",
-      "matchManagers": ["prek"],
-      "matchUpdateTypes": ["pin", "pinDigest", "minor", "patch", "digest"],
-      "groupName": "prek dependencies"
-    },
-    {
-      "description": "Group all prek major updates into one PR.",
-      "matchManagers": ["prek"],
-      "matchUpdateTypes": ["major"],
-      "groupName": "prek major updates"
-    },
-    {
       "description": "Group all Cloud Build non-major updates into one PR.",
       "matchManagers": ["cloudbuild"],
       "matchUpdateTypes": ["pin", "pinDigest", "minor", "patch", "digest"],
