@@ -5,6 +5,7 @@
   "pinDigests": true,
   "schedule": ["every 2 weeks on monday"],
   "minimumReleaseAge": "7 days",
+  "minimumReleaseAgePackageManagerSync": true,
   "updateNotScheduled": false,
   "rebaseWhen": "conflicted",
   "internalChecksFilter": "strict",
@@ -26,6 +27,18 @@
     "groupName": "Security fixes"
   },
   "packageRules": [
+    {
+      "description": "Let lock file maintenance PRs open while minimumReleaseAge stays in force. A lock file refresh has no release timestamp, so with the default timestamp-required its renovate/stability-days check stays pending forever and no PR opens. Listed are only managers whose 7 days are enforced another way: Renovate passes the age to npm (--before); uv and Bundler enforce it only if the repo says so (README, Release age). Terraform needs no entry: Renovate checks each provider's age itself and, with minimumReleaseAgePackageManagerSync, does not wait. Every other manager stays blocked, so add one only together with its enforcement. Never set minimumReleaseAge to null here: that also drops --before.",
+      "matchManagers": ["npm", "pep621", "bundler"],
+      "matchUpdateTypes": ["lockFileMaintenance"],
+      "minimumReleaseAgeBehaviour": "timestamp-optional"
+    },
+    {
+      "description": "No lock file maintenance for Gradle. Renovate plans one for every Gradle file, with or without a gradle.lockfile; nothing enforces its release age, so it would stay pending and hold back the other managers on the same branch.",
+      "matchManagers": ["gradle"],
+      "matchUpdateTypes": ["lockFileMaintenance"],
+      "enabled": false
+    },
     {
       "description": "Never update requires-python; Python version is managed manually.",
       "matchDepTypes": ["requires-python"],

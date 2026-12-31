@@ -33,3 +33,6 @@ jobs:
           fi
           echo "Validating: ${files[*]}"
           npx --yes --package renovate@latest -- renovate-config-validator --strict "${files[@]}"
+
+      - name: Self-test of the release age check
+        run: python3 scripts/check_release_age.py --self-test
